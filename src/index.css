@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    @apply scroll-smooth bg-background;
+  }
+
+  body {
+    @apply min-h-screen bg-background bg-hero-radial font-sans text-foreground antialiased;
+    overflow-x: hidden;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: rgba(214, 165, 93, 0.28);
+    color: #f6f1e8;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
+      rgba(11, 11, 13, 0.78);
+    backdrop-filter: blur(22px);
+  }
+
+  .gold-line {
+    background-image: linear-gradient(90deg, transparent, rgba(214, 165, 93, 0.9), transparent);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #f8f2e7 0%, #d6a55d 42%, #fff7ed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .mask-radial-faded {
+    mask-image: radial-gradient(circle at center, black 42%, transparent 85%);
+  }
+
+  .surface-noise {
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.04), transparent 18%),
+      radial-gradient(circle at 80% 0%, rgba(214, 165, 93, 0.08), transparent 18%),
+      radial-gradient(circle at 50% 100%, rgba(41, 93, 182, 0.08), transparent 22%);
+  }
+}
